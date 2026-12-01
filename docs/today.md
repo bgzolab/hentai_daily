@@ -2,7 +2,7 @@
 title: Today
 outline: deep
 layout: doc
-update: 2026-12-01T16:00:28
+update: 2026-12-01T18:30:31
 ---
 
 <Today />
