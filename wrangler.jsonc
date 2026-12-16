@@ -2,8 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hentai-daily",
   "compatibility_date": "2026-04-16",
+  // Workers Builds has no build command configured, so run VitePress from Wrangler's custom build hook.
+  "build": {
+    "command": "npm run docs:build"
+  },
   "assets": {
     "directory": "docs/.vitepress/dist/",
     "not_found_handling": "404-page"
-  }
+  },
+  "previews": {}
 }
