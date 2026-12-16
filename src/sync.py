@@ -32,6 +32,7 @@ from sources.tw4gamers import get_4gamers_info_by_number
 from sources.kungal import get_kungal_posts
 from sources.asmr_one import get_asmr_one_posts
 from sources.nysoure import get_nysoure_posts
+from sources.hikarinagi import get_hikarinagi_posts
 from sources.ylms import get_ylms_posts
 from sources.dlsite import get_dlsite_game_ranking_with_limit
 from sources.dlsite import get_dlsite_voice_ranking_with_limit
@@ -472,6 +473,15 @@ if __name__ == '__main__':
             "dlsite-news")
     except Exception as e:
         logging.warning(f"跳过dlsite-news: {e}")
+
+    try:
+        rss_content_dict = add_sources(
+            rss_content_dict,
+            'News',
+            get_hikarinagi_posts(),
+            "hikarinagi")
+    except Exception as e:
+        logging.warning(f"跳过hikarinagi: {e}")
 
     try:
         rss_content_dict = add_sources(

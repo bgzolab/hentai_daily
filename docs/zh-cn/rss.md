@@ -56,6 +56,7 @@ Feeds are regenerated into `api/feeds/` on every sync. Subscribe with a base URL
 | `/feeds/asmr-one.xml` | ASMR One |
 | `/feeds/bahamut-a1102kevin.xml` | Bahamut creator `a1102kevin` |
 | `/feeds/dlsite-news.xml` | DLsite news |
+| `/feeds/hikarinagi.xml` | Hikarinagi Galgame calendar (today's releases) |
 | `/feeds/llss.xml` | 琉璃神社 (hacg.icu) |
 | `/feeds/mingqiceping.xml` | 名器测评 |
 | `/feeds/nysoure.xml` | Nysoure |
