@@ -259,6 +259,9 @@ def test_build_hikarinagi_ics_includes_all_month_events():
     assert 'DTEND;VALUE=DATE:20261219\r\n' in unfolded
     assert 'SUMMARY:铁堡的灰烬之花\r\n' in unfolded
     assert 'DESCRIPTION:VISUAL ARTS Scripts / 1200 JPY / Windows' in unfolded
+    assert (
+        '\\nhttps://www.hikarinagi.org/galgames/25411\\n' in unfolded
+    )
     assert 'URL:https://www.hikarinagi.org/galgames/25411\r\n' in unfolded
     assert unfolded.index('DTSTART;VALUE=DATE:20261201') < unfolded.index(
         'DTSTART;VALUE=DATE:20261229'

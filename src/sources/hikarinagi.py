@@ -283,10 +283,12 @@ def build_ics_event(entry, dtstamp):
     except ValueError:
         return None
 
+    page_url = f"{HIKARINAGI_SITE_URL}/galgames/{galgame_id}"
     description_lines = []
     details = get_detail_strings(entry)
     if details:
         description_lines.append(" / ".join(details))
+    description_lines.append(page_url)
     cover_url = get_cover_url(entry)
     if cover_url:
         description_lines.append(cover_url)
@@ -303,7 +305,7 @@ def build_ics_event(entry, dtstamp):
     if description:
         lines.append(f"DESCRIPTION:{escape_ics_text(description)}")
     lines.extend([
-        f"URL:{HIKARINAGI_SITE_URL}/galgames/{galgame_id}",
+        f"URL:{page_url}",
         "END:VEVENT",
     ])
     return release_date, title, lines
