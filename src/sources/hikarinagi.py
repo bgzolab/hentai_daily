@@ -311,20 +311,48 @@ def build_ics_event(entry, dtstamp):
     return release_date, title, lines
 
 
-def build_hikarinagi_ics(items, dtstamp=None):
+def parse_ics_events(content):
+    events = {}
+    current = []
+    normalized = (content or "").replace("\r\n ", "").replace("\n ", "")
+    for line in normalized.splitlines():
+        if line == "BEGIN:VEVENT":
+            current = [line]
+        elif current:
+            current.append(line)
+            if line == "END:VEVENT":
+                uid = None
+                dtstart = ""
+                for event_line in current:
+                    if event_line.startswith("UID:"):
+                        uid = event_line[4:]
+                    elif event_line.startswith("DTSTART"):
+                        dtstart = event_line.rsplit(":", 1)[-1]
+                if uid:
+                    events[uid] = (dtstart, current)
+                current = []
+    return events
+
+
+def build_hikarinagi_ics(items, dtstamp=None, existing_ics=None):
     if dtstamp is None:
         dtstamp = datetime.datetime.now(datetime.timezone.utc).strftime(
             "%Y%m%dT%H%M%SZ"
         )
 
-    events = []
+    events = dict(parse_ics_events(existing_ics))
     if isinstance(items, list):
         for entry in items:
             event = build_ics_event(entry, dtstamp)
-            if event is not None:
-                events.append(event)
-
-    events.sort(key=lambda event: (event[0], event[1]))
+            if event is None:
+                continue
+            release_date, _, event_lines = event
+            uid = next(
+                (line[4:] for line in event_lines if line.startswith("UID:")),
+                None,
+            )
+            if uid:
+                events[uid] = (release_date.strftime("%Y%m%d"), event_lines)
 
     lines = [
         "BEGIN:VCALENDAR",
@@ -335,7 +363,10 @@ def build_hikarinagi_ics(items, dtstamp=None):
         "X-WR-CALNAME:Hikarinagi Galgame Release Calendar",
         "X-WR-CALDESC:Galgame release dates from Hikarinagi",
     ]
-    for _, _, event_lines in events:
+    for _, (_, event_lines) in sorted(
+        events.items(),
+        key=lambda item: (item[1][0], item[0]),
+    ):
         lines.extend(event_lines)
     lines.append("END:VCALENDAR")
 
@@ -345,7 +376,15 @@ def build_hikarinagi_ics(items, dtstamp=None):
 
 
 def output_hikarinagi_ics(items, feed_filename="api/feeds/hikarinagi.ics"):
-    content = build_hikarinagi_ics(items)
+    existing_ics = None
+    if os.path.exists(feed_filename):
+        try:
+            with open(feed_filename, "r", encoding="utf-8", newline="") as file:
+                existing_ics = file.read()
+        except OSError as error:
+            logger.warning("Failed to read existing Hikarinagi ICS feed: %s", error)
+
+    content = build_hikarinagi_ics(items, existing_ics=existing_ics)
     os.makedirs(os.path.dirname(feed_filename), exist_ok=True)
     with open(feed_filename, "w", encoding="utf-8", newline="") as file:
         file.write(content)
