@@ -305,3 +305,47 @@ def test_output_hikarinagi_ics_writes_file(tmp_path):
         text = file.read()
     assert text.startswith('BEGIN:VCALENDAR\r\n')
     assert text.count('BEGIN:VEVENT') == 19
+
+
+def test_build_hikarinagi_ics_keeps_existing_events():
+    payload = load_debug(os.path.join(ROOT, 'debug', 'hikarinagi.json'))
+    items = payload['calendar']['items']
+    old_ics = build_hikarinagi_ics([items[0]], dtstamp='20260101T000000Z')
+
+    merged = build_hikarinagi_ics(
+        [items[1]],
+        dtstamp='20261216T000000Z',
+        existing_ics=old_ics,
+    )
+    assert merged.count('BEGIN:VEVENT') == 2
+    assert 'UID:hikarinagi-25410@hentai.bgzo.cc' in merged
+    assert 'UID:hikarinagi-25349@hentai.bgzo.cc' in merged
+    assert 'DTSTAMP:20260101T000000Z' in merged
+
+    updated = {**items[0], 'trans_title': 'Updated Title'}
+    replaced = build_hikarinagi_ics(
+        [updated],
+        dtstamp='20261217T000000Z',
+        existing_ics=old_ics,
+    )
+    assert replaced.count('BEGIN:VEVENT') == 1
+    assert 'SUMMARY:Updated Title' in replaced
+    assert 'DTSTAMP:20261217T000000Z' in replaced
+    assert 'DTSTAMP:20260101T000000Z' not in replaced
+
+
+def test_output_hikarinagi_ics_appends_to_existing_file(tmp_path):
+    payload = load_debug(os.path.join(ROOT, 'debug', 'hikarinagi.json'))
+    items = payload['calendar']['items']
+    target = tmp_path / 'hikarinagi.ics'
+
+    output_hikarinagi_ics([items[0]], str(target))
+    with open(target, 'r', encoding='utf-8', newline='') as file:
+        assert file.read().count('BEGIN:VEVENT') == 1
+
+    output_hikarinagi_ics([items[1]], str(target))
+    with open(target, 'r', encoding='utf-8', newline='') as file:
+        text = file.read()
+    assert text.count('BEGIN:VEVENT') == 2
+    assert 'UID:hikarinagi-25410@hentai.bgzo.cc' in text
+    assert 'UID:hikarinagi-25349@hentai.bgzo.cc' in text
