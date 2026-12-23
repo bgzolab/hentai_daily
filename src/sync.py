@@ -32,7 +32,11 @@ from sources.tw4gamers import get_4gamers_info_by_number
 from sources.kungal import get_kungal_posts
 from sources.asmr_one import get_asmr_one_posts
 from sources.nysoure import get_nysoure_posts
-from sources.hikarinagi import get_hikarinagi_posts
+from sources.hikarinagi import (
+    build_hikarinagi_posts,
+    get_hikarinagi_calendar,
+    output_hikarinagi_ics,
+)
 from sources.ylms import get_ylms_posts
 from sources.dlsite import get_dlsite_game_ranking_with_limit
 from sources.dlsite import get_dlsite_voice_ranking_with_limit
@@ -475,11 +479,15 @@ if __name__ == '__main__':
         logging.warning(f"跳过dlsite-news: {e}")
 
     try:
-        rss_content_dict = add_sources(
-            rss_content_dict,
-            'News',
-            get_hikarinagi_posts(),
-            "hikarinagi")
+        hikarinagi_calendar = get_hikarinagi_calendar()
+        if hikarinagi_calendar is not None:
+            hikarinagi_today, hikarinagi_items = hikarinagi_calendar
+            rss_content_dict = add_sources(
+                rss_content_dict,
+                'News',
+                build_hikarinagi_posts(hikarinagi_today, hikarinagi_items),
+                "hikarinagi")
+            output_hikarinagi_ics(hikarinagi_items)
     except Exception as e:
         logging.warning(f"跳过hikarinagi: {e}")
 

@@ -1,5 +1,6 @@
 import datetime
 import logging
+import os
 from html import escape
 
 from interceptor.request import MySession
@@ -84,17 +85,9 @@ def get_platform_names(entry):
     return names
 
 
-def build_summary(entry):
+def get_detail_strings(entry):
     if not isinstance(entry, dict):
         entry = {}
-
-    summary_parts = []
-
-    cover_url = get_cover_url(entry)
-    if cover_url:
-        summary_parts.append(f'<img src="{escape(cover_url, quote=True)}" />')
-    else:
-        logger.warning("Build Hikarinagi summary without cover")
 
     details = []
 
@@ -110,6 +103,19 @@ def build_summary(entry):
     if platform_names:
         details.append("/".join(platform_names))
 
+    return details
+
+
+def build_summary(entry):
+    summary_parts = []
+
+    cover_url = get_cover_url(entry)
+    if cover_url:
+        summary_parts.append(f'<img src="{escape(cover_url, quote=True)}" />')
+    else:
+        logger.warning("Build Hikarinagi summary without cover")
+
+    details = get_detail_strings(entry)
     if details:
         summary_parts.append(f"<p>{escape(' / '.join(details))}</p>")
 
@@ -169,7 +175,7 @@ def map_galgame_entry(entry):
     )
 
 
-def get_hikarinagi_posts():
+def get_hikarinagi_calendar():
     response = session.get(HIKARINAGI_API_URL, headers=HIKARINAGI_REQUEST_HEADERS)
     response.raise_for_status()
 
@@ -177,19 +183,22 @@ def get_hikarinagi_posts():
     calendar = payload.get("calendar") if isinstance(payload, dict) else None
     if not isinstance(calendar, dict):
         logger.warning("Hikarinagi response does not contain calendar")
-        return []
+        return None
 
     today = calendar.get("today")
     if not isinstance(today, str) or not today.strip():
         logger.warning("Hikarinagi calendar today is missing")
-        return []
+        return None
 
     items = calendar.get("items")
     if not isinstance(items, list):
         logger.warning("Hikarinagi calendar items is not a list")
-        return []
+        return None
 
-    today = today.strip()
+    return today.strip(), items
+
+
+def build_hikarinagi_posts(today, items):
     content_list = []
     for entry in items:
         if not isinstance(entry, dict):
@@ -216,3 +225,126 @@ def get_hikarinagi_posts():
 
     logger.info("Fetched %s Hikarinagi entries", len(content_list))
     return content_list
+
+
+def get_hikarinagi_posts():
+    calendar = get_hikarinagi_calendar()
+    if calendar is None:
+        return []
+    today, items = calendar
+    return build_hikarinagi_posts(today, items)
+
+
+def escape_ics_text(value):
+    return (
+        str(value)
+        .replace("\\", "\\\\")
+        .replace("\r\n", "\n")
+        .replace("\r", "\n")
+        .replace("\n", "\\n")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+    )
+
+
+def fold_ics_line(line):
+    if len(line.encode("utf-8")) <= 75:
+        return line
+
+    parts = []
+    current = ""
+    current_len = 0
+    for char in line:
+        char_len = len(char.encode("utf-8"))
+        if current_len + char_len > 75:
+            parts.append(current)
+            current = " "
+            current_len = 1
+        current += char
+        current_len += char_len
+    parts.append(current)
+    return "\r\n".join(parts)
+
+
+def build_ics_event(entry, dtstamp):
+    if not isinstance(entry, dict):
+        return None
+
+    galgame_id = entry.get("id")
+    if galgame_id is None:
+        return None
+
+    title = get_preferred_title(entry)
+    if title is None:
+        return None
+
+    try:
+        release_date = parse_release_datetime(entry.get("release_date")).date()
+    except ValueError:
+        return None
+
+    description_lines = []
+    details = get_detail_strings(entry)
+    if details:
+        description_lines.append(" / ".join(details))
+    cover_url = get_cover_url(entry)
+    if cover_url:
+        description_lines.append(cover_url)
+    description = "\n".join(description_lines)
+
+    lines = [
+        "BEGIN:VEVENT",
+        f"UID:hikarinagi-{galgame_id}@hentai.bgzo.cc",
+        f"DTSTAMP:{dtstamp}",
+        f"DTSTART;VALUE=DATE:{release_date.strftime('%Y%m%d')}",
+        f"DTEND;VALUE=DATE:{(release_date + datetime.timedelta(days=1)).strftime('%Y%m%d')}",
+        f"SUMMARY:{escape_ics_text(title)}",
+    ]
+    if description:
+        lines.append(f"DESCRIPTION:{escape_ics_text(description)}")
+    lines.extend([
+        f"URL:{HIKARINAGI_SITE_URL}/galgames/{galgame_id}",
+        "END:VEVENT",
+    ])
+    return release_date, title, lines
+
+
+def build_hikarinagi_ics(items, dtstamp=None):
+    if dtstamp is None:
+        dtstamp = datetime.datetime.now(datetime.timezone.utc).strftime(
+            "%Y%m%dT%H%M%SZ"
+        )
+
+    events = []
+    if isinstance(items, list):
+        for entry in items:
+            event = build_ics_event(entry, dtstamp)
+            if event is not None:
+                events.append(event)
+
+    events.sort(key=lambda event: (event[0], event[1]))
+
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//bgzo//Hikarinagi Galgame Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Hikarinagi Galgame Release Calendar",
+        "X-WR-CALDESC:Galgame release dates from Hikarinagi",
+    ]
+    for _, _, event_lines in events:
+        lines.extend(event_lines)
+    lines.append("END:VCALENDAR")
+
+    return "".join(
+        fold_ics_line(line) + "\r\n" for line in lines
+    )
+
+
+def output_hikarinagi_ics(items, feed_filename="api/feeds/hikarinagi.ics"):
+    content = build_hikarinagi_ics(items)
+    os.makedirs(os.path.dirname(feed_filename), exist_ok=True)
+    with open(feed_filename, "w", encoding="utf-8", newline="") as file:
+        file.write(content)
+    logger.info("Output Hikarinagi ICS feed successfully")

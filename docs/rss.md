@@ -36,7 +36,7 @@ All data lives in the committed [`api/`](https://github.com/bgzolab/hentai-daily
 
 ## RSS
 
-Feeds are regenerated into `api/feeds/` on every sync. Subscribe with a base URL from above plus the feed path, e.g. `https://hentai.bgzo.cc/api/feeds/resources.xml`.
+Feeds are regenerated into `api/feeds/` on every sync. Subscribe with a base URL from above plus the feed path, e.g. `https://hentai.bgzo.cc/api/feeds/resources.xml`. The `.ics` feed is an iCalendar subscription that can be added to a calendar app.
 
 ### Merged feeds
 
@@ -57,6 +57,7 @@ Feeds are regenerated into `api/feeds/` on every sync. Subscribe with a base URL
 | `/feeds/bahamut-a1102kevin.xml` | Bahamut creator `a1102kevin` |
 | `/feeds/dlsite-news.xml` | DLsite news |
 | `/feeds/hikarinagi.xml` | Hikarinagi Galgame calendar (today's releases) |
+| `/feeds/hikarinagi.ics` | Hikarinagi Galgame release calendar (current month, iCalendar) |
 | `/feeds/llss.xml` | 琉璃神社 (hacg.icu) |
 | `/feeds/mingqiceping.xml` | 名器测评 |
 | `/feeds/nysoure.xml` | Nysoure |

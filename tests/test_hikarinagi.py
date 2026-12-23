@@ -15,12 +15,17 @@ if SRC not in sys.path:
 from sources.hikarinagi import (
     HIKARINAGI_API_URL,
     HIKARINAGI_REQUEST_HEADERS,
+    build_hikarinagi_ics,
+    build_ics_event,
     build_summary,
+    escape_ics_text,
+    fold_ics_line,
     get_cover_url,
     get_hikarinagi_posts,
     get_platform_names,
     get_preferred_title,
     map_galgame_entry,
+    output_hikarinagi_ics,
     parse_release_datetime,
 )
 
@@ -233,3 +238,67 @@ def test_get_hikarinagi_posts_handles_missing_calendar_data(monkeypatch, payload
     )
 
     assert get_hikarinagi_posts() == []
+
+
+def test_build_hikarinagi_ics_includes_all_month_events():
+    payload = load_debug(os.path.join(ROOT, 'debug', 'hikarinagi.json'))
+    ics = build_hikarinagi_ics(
+        payload['calendar']['items'],
+        dtstamp='20261216T000000Z',
+    )
+    assert ics.startswith('BEGIN:VCALENDAR\r\n')
+    assert ics.endswith('END:VCALENDAR\r\n')
+    assert '\n' not in ics.replace('\r\n', '')
+    assert ics.count('BEGIN:VEVENT') == 19
+    assert ics.count('END:VEVENT') == 19
+
+    unfolded = ics.replace('\r\n ', '')
+    assert 'DTSTAMP:20261216T000000Z\r\n' in unfolded
+    assert 'UID:hikarinagi-25411@hentai.bgzo.cc\r\n' in unfolded
+    assert 'DTSTART;VALUE=DATE:20261218\r\n' in unfolded
+    assert 'DTEND;VALUE=DATE:20261219\r\n' in unfolded
+    assert 'SUMMARY:铁堡的灰烬之花\r\n' in unfolded
+    assert 'DESCRIPTION:VISUAL ARTS Scripts / 1200 JPY / Windows' in unfolded
+    assert 'URL:https://www.hikarinagi.org/galgames/25411\r\n' in unfolded
+    assert unfolded.index('DTSTART;VALUE=DATE:20261201') < unfolded.index(
+        'DTSTART;VALUE=DATE:20261229'
+    )
+
+
+def test_escape_ics_text_and_fold_ics_line():
+    assert escape_ics_text('a,b;c\\d\ne') == 'a\\,b\\;c\\\\d\\ne'
+    long_line = 'SUMMARY:' + 'あ' * 40
+    folded = fold_ics_line(long_line)
+    assert folded != long_line
+    for line in folded.split('\r\n'):
+        assert len(line.encode('utf-8')) <= 75
+    assert folded.replace('\r\n ', '') == long_line
+
+
+def test_build_ics_event_skips_invalid_entries():
+    assert build_ics_event(None, '20261216T000000Z') is None
+    assert build_ics_event({'id': 1}, '20261216T000000Z') is None
+    assert build_ics_event(
+        {'id': 1, 'origin_title': 'x', 'release_date': 'bad'},
+        '20261216T000000Z',
+    ) is None
+    assert build_ics_event(
+        {'origin_title': 'x', 'release_date': '2026-12-18T00:00:00Z'},
+        '20261216T000000Z',
+    ) is None
+
+
+def test_build_hikarinagi_ics_handles_invalid_items():
+    ics = build_hikarinagi_ics(None, dtstamp='20261216T000000Z')
+    assert ics.count('BEGIN:VEVENT') == 0
+    assert ics.endswith('END:VCALENDAR\r\n')
+
+
+def test_output_hikarinagi_ics_writes_file(tmp_path):
+    payload = load_debug(os.path.join(ROOT, 'debug', 'hikarinagi.json'))
+    target = tmp_path / 'hikarinagi.ics'
+    output_hikarinagi_ics(payload['calendar']['items'], str(target))
+    with open(target, 'r', encoding='utf-8', newline='') as file:
+        text = file.read()
+    assert text.startswith('BEGIN:VCALENDAR\r\n')
+    assert text.count('BEGIN:VEVENT') == 19
