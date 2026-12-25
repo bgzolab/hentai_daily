@@ -17,19 +17,8 @@ DESCRIPTION:CARNELIAN / 5000 JPY / Windows\nhttps://www.hikarinagi.org/galg
 URL:https://www.hikarinagi.org/galgames/25539
 END:VEVENT
 BEGIN:VEVENT
-UID:hikarinagi-25541@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:理想的妹妹只存在于游戏之中
-DESCRIPTION:まいプロソフト / 2200 JPY / Windows\nhttps://www.hikarin
- agi.org/galgames/25541\nhttps://images.yurari.moe/images/9e434ba0-309b-4ba
- e-b92c-685cf451aba8.webp
-URL:https://www.hikarinagi.org/galgames/25541
-END:VEVENT
-BEGIN:VEVENT
 UID:hikarinagi-25544@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:因你而狂：崩溃地牢
@@ -38,8 +27,18 @@ DESCRIPTION:Team BONA / 900 JPY / Windows\nhttps://www.hikarinagi.org/galga
 URL:https://www.hikarinagi.org/galgames/25544
 END:VEVENT
 BEGIN:VEVENT
+UID:hikarinagi-25698@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:架空調現実を生きる
+DESCRIPTION:むぬるそふと\nhttps://www.hikarinagi.org/galgames/25698\n
+ https://images.yurari.moe/images/c3dd83d0-779e-42ee-96bb-983fab5d8536.webp
+URL:https://www.hikarinagi.org/galgames/25698
+END:VEVENT
+BEGIN:VEVENT
 UID:hikarinagi-25410@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:憑いてる彼女はオカルト女子～俺しか見えてない
@@ -51,7 +50,7 @@ URL:https://www.hikarinagi.org/galgames/25410
 END:VEVENT
 BEGIN:VEVENT
 UID:hikarinagi-25349@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Sugar Lies
@@ -61,8 +60,19 @@ DESCRIPTION:工画堂スタジオ / 2860 JPY / Windows/Nintendo Switch\nhtt
 URL:https://www.hikarinagi.org/galgames/25349
 END:VEVENT
 BEGIN:VEVENT
+UID:hikarinagi-25531@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:ナツノカナタ ―PROLOGUE―
+DESCRIPTION:Kazuhide Oka / Windows\nhttps://www.hikarinagi.org/galgames/255
+ 31\nhttps://images.yurari.moe/images/c96165ca-54da-4511-9913-28b716036a84.
+ webp
+URL:https://www.hikarinagi.org/galgames/25531
+END:VEVENT
+BEGIN:VEVENT
 UID:hikarinagi-25409@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:同僚の秘密がヤバい ～あまりに深すぎた性癖沼～
@@ -72,18 +82,8 @@ DESCRIPTION:アパタイト / 1980 JPY / Windows\nhttps://www.hikarinagi.or
 URL:https://www.hikarinagi.org/galgames/25409
 END:VEVENT
 BEGIN:VEVENT
-UID:hikarinagi-25531@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-SUMMARY:ナツノカナタ ―PROLOGUE―
-DESCRIPTION:Kazuhide Oka / Windows\nhttps://www.hikarinagi.org/galgames/255
- 31
-URL:https://www.hikarinagi.org/galgames/25531
-END:VEVENT
-BEGIN:VEVENT
 UID:hikarinagi-25532@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:さくらいろプリズム Beyond the Bloom
@@ -94,7 +94,7 @@ URL:https://www.hikarinagi.org/galgames/25532
 END:VEVENT
 BEGIN:VEVENT
 UID:hikarinagi-25364@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Summer Pockets Sunnyside Stories
@@ -105,7 +105,7 @@ URL:https://www.hikarinagi.org/galgames/25364
 END:VEVENT
 BEGIN:VEVENT
 UID:hikarinagi-25411@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:铁堡的灰烬之花
@@ -116,7 +116,7 @@ URL:https://www.hikarinagi.org/galgames/25411
 END:VEVENT
 BEGIN:VEVENT
 UID:hikarinagi-25412@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:ユメウツツ補習授業～Ｈなコトも勉強しないとダ
@@ -128,30 +128,29 @@ URL:https://www.hikarinagi.org/galgames/25412
 END:VEVENT
 BEGIN:VEVENT
 UID:hikarinagi-25439@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:巨乳母娘でNTR-ホームステイで寝取りたい-
-DESCRIPTION:あかいろポケット / 7480 JPY / Windows\nhttps://www.hika
- rinagi.org/galgames/25439\nhttps://images.yurari.moe/images/662cbcee-381a-
- 4453-8951-7b613e91c027.webp
+DESCRIPTION:あかいろポケット / 7480 JPY / Windows/web/macOS/and/ios
+ \nhttps://www.hikarinagi.org/galgames/25439\nhttps://images.yurari.moe/ima
+ ges/662cbcee-381a-4453-8951-7b613e91c027.webp
 URL:https://www.hikarinagi.org/galgames/25439
 END:VEVENT
 BEGIN:VEVENT
-UID:hikarinagi-25406@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:きつ×みこ～お狐さまと巫女お姉さんと過ごす、
- ちょっと不思議でとっても甘い夏休み～
-DESCRIPTION:アニム / 7260 JPY / Windows\nhttps://www.hikarinagi.org/galg
- ames/25406\nhttps://images.yurari.moe/images/4bbfe1a8-ff1a-4e2d-95f8-d2354
- 933f116.webp
-URL:https://www.hikarinagi.org/galgames/25406
+UID:hikarinagi-25541@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:理想的妹妹只存在于游戏之中
+DESCRIPTION:まいプロソフト / 2200 JPY / Windows\nhttps://www.hikarin
+ agi.org/galgames/25541\nhttps://images.yurari.moe/images/9e434ba0-309b-4ba
+ e-b92c-685cf451aba8.webp
+URL:https://www.hikarinagi.org/galgames/25541
 END:VEVENT
 BEGIN:VEVENT
 UID:hikarinagi-25404@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:紫幻華は淫祀の夜に嗤う ～倖せの村へようこそ～
@@ -162,7 +161,7 @@ URL:https://www.hikarinagi.org/galgames/25404
 END:VEVENT
 BEGIN:VEVENT
 UID:hikarinagi-25405@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Nightmare × BlackSmith～紅蓮のエクリプス～
@@ -172,8 +171,20 @@ DESCRIPTION:Guilty Nightmare Project / 3000 JPY / Windows/DVD\nhttps://www.
 URL:https://www.hikarinagi.org/galgames/25405
 END:VEVENT
 BEGIN:VEVENT
+UID:hikarinagi-25406@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:きつ×みこ～お狐さまと巫女お姉さんと過ごす、
+ ちょっと不思議でとっても甘い夏休み～
+DESCRIPTION:アニム / 7260 JPY / Windows\nhttps://www.hikarinagi.org/galg
+ ames/25406\nhttps://images.yurari.moe/images/4bbfe1a8-ff1a-4e2d-95f8-d2354
+ 933f116.webp
+URL:https://www.hikarinagi.org/galgames/25406
+END:VEVENT
+BEGIN:VEVENT
 UID:hikarinagi-25408@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:異世界・巨乳ナースの性処理病棟！
@@ -184,13 +195,13 @@ URL:https://www.hikarinagi.org/galgames/25408
 END:VEVENT
 BEGIN:VEVENT
 UID:hikarinagi-25413@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:ホめられて伸びるＳＲ少女たち２
 DESCRIPTION:MOONSTONE Cherry / 9000 JPY / Windows\nhttps://www.hikarinagi.o
- rg/galgames/25413\nhttps://images.yurari.moe/images/381a020b-f6e7-4061-968
- 0-5eaa24d758d8.webp
+ rg/galgames/25413\nhttps://images.yurari.moe/images/dfdcadd9-fbff-480a-bdb
+ 0-03ea0ab8fea2.webp
 URL:https://www.hikarinagi.org/galgames/25413
 END:VEVENT
 BEGIN:VEVENT
@@ -205,13 +216,99 @@ DESCRIPTION:33000 JPY / Windows\nhttps://www.hikarinagi.org/galgames/25536\
 URL:https://www.hikarinagi.org/galgames/25536
 END:VEVENT
 BEGIN:VEVENT
+UID:hikarinagi-25555@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:悪役令嬢母娘に乗っ取られる貴族令息に転生した
+ ので、前世の知識と巨チンで悪だくみを潰して孕ませ
+ オナホにする話
+DESCRIPTION:Miel / 2970 JPY / Windows\nhttps://www.hikarinagi.org/galgames/
+ 25555\nhttps://images.yurari.moe/images/c84ad651-b343-495c-aa54-ef3723bede
+ 24.webp
+URL:https://www.hikarinagi.org/galgames/25555
+END:VEVENT
+BEGIN:VEVENT
+UID:hikarinagi-25691@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Goddess Of Tears～Restoration～
+DESCRIPTION:Mu / 8800 JPY / Windows\nhttps://www.hikarinagi.org/galgames/25
+ 691\nhttps://images.yurari.moe/images/b4662f6c-d2da-4c03-a39e-3ddbd9f1e4e8
+ .webp
+URL:https://www.hikarinagi.org/galgames/25691
+END:VEVENT
+BEGIN:VEVENT
+UID:hikarinagi-25692@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Goddess Of Tears～Restoration～カタリナ編
+DESCRIPTION:Mu / Windows\nhttps://www.hikarinagi.org/galgames/25692\nhttps:
+ //images.yurari.moe/images/3e0a6135-746b-4434-b358-6d16a31d20ea.webp
+URL:https://www.hikarinagi.org/galgames/25692
+END:VEVENT
+BEGIN:VEVENT
+UID:hikarinagi-25693@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:遺作リメイク
+DESCRIPTION:FG Remake / 10800 JPY / Windows\nhttps://www.hikarinagi.org/gal
+ games/25693\nhttps://images.yurari.moe/images/b4285fe0-3b1c-4642-a1c2-6ee9
+ 7062b991.webp
+URL:https://www.hikarinagi.org/galgames/25693
+END:VEVENT
+BEGIN:VEVENT
+UID:hikarinagi-25694@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:HAPPY SAIN† SHEOL ～亡者少女マヤ～
+DESCRIPTION:空腹カルト | HUNGRYCULT / Windows/macOS\nhttps://www.hikar
+ inagi.org/galgames/25694
+URL:https://www.hikarinagi.org/galgames/25694
+END:VEVENT
+BEGIN:VEVENT
+UID:hikarinagi-25696@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:晩夏
+DESCRIPTION:STUDIO INARI / 850 JPY / ios/and/Windows\nhttps://www.hikarinag
+ i.org/galgames/25696\nhttps://images.yurari.moe/images/b2b5ae8c-a081-4b6f-
+ 900e-050c7c1ef701.webp
+URL:https://www.hikarinagi.org/galgames/25696
+END:VEVENT
+BEGIN:VEVENT
+UID:hikarinagi-25695@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:RE:AL Route
+DESCRIPTION:うるのなかた / Windows\nhttps://www.hikarinagi.org/galgam
+ es/25695
+URL:https://www.hikarinagi.org/galgames/25695
+END:VEVENT
+BEGIN:VEVENT
 UID:hikarinagi-25537@hentai.bgzo.cc
-DTSTAMP:20261225T030008Z
+DTSTAMP:20261225T053011Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:森蒂·梅特里卡
 DESCRIPTION:NOPAINNOPAY / Windows\nhttps://www.hikarinagi.org/galgames/2553
- 7
+ 7\nhttps://images.yurari.moe/images/a71f1b85-d45c-4fe9-ba21-c0dee5ea2ecf.w
+ ebp
 URL:https://www.hikarinagi.org/galgames/25537
+END:VEVENT
+BEGIN:VEVENT
+UID:hikarinagi-25701@hentai.bgzo.cc
+DTSTAMP:20261225T053011Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:トゥルーバッドハッピーエンド
+DESCRIPTION:文芸部 / Windows\nhttps://www.hikarinagi.org/galgames/25701
+URL:https://www.hikarinagi.org/galgames/25701
 END:VEVENT
 END:VCALENDAR
