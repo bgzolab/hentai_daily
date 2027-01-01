@@ -493,13 +493,16 @@ onMounted(async () => {
   watch(selectedYear, async (newYear, oldYear) => {
     console.log("年份已更新为 ", newYear);
 
-    // 构造该年同月同日的日期
-    const today = new Date();
-    const newDate = new Date(newYear, today.getMonth(), today.getDate());
+    // 构造该年同月同日的日期（基于当前展示日期，而非今天）
+    const base = currentDate.value ? new Date(currentDate.value) : new Date();
+    const newDate = new Date(newYear, base.getMonth(), base.getDate());
     const newDateStr = getCurrentDate(newDate);
 
     // 数据存在，重新绘制图表并加载数据
     initCalHeatmap();
+
+    // 跨年日期导航已由 tryNavigateTo 切换到目标日期，避免被覆盖
+    if (newDateStr === currentDate.value) return;
 
     // 检查新日期是否存在日志
     const exists = await hasArchiveData(newDateStr);
